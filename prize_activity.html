@@ -326,6 +326,23 @@
             font-size: 0.95rem;
             line-height: 1.6;
         }
+
+        .award-photo {
+            display: block;
+            width: 100%;
+            height: auto;
+            margin-bottom: 1rem;
+            border-radius: 8px;
+        }
+
+        button.award-card {
+            text-align: left;
+        }
+
+        button.award-card .award-title,
+        button.award-card .award-description {
+            display: block;
+        }
         
         /* Modal */
         .modal-overlay {
@@ -348,6 +365,9 @@
         }
         
         .modal-window {
+            box-sizing: border-box;
+            max-height: 90vh;
+            overflow-y: auto;
             max-width: 900px;
             width: 95%;
             background: rgba(10, 14, 39, 0.95);
@@ -413,6 +433,13 @@
         .modal-desc {
             color: rgba(255, 255, 255, 0.7);
             line-height: 1.8;
+        }
+
+        .modal-news-link[href] {
+            display: inline-block;
+            margin-top: 1rem;
+            color: #93c5fd;
+            text-decoration: underline;
         }
         
         /* Footer */
@@ -517,21 +544,24 @@
             </h3>
             <div class="awards-grid">
                 <!-- Award 1 -->
-                <div class="award-card" onclick="openModal('co-show 최우수상', './assets/images/prize/co_show.jpg', '전국 대학교가 참가하는 부산 Bexco에서 열린 CO-SHOW 대회 중 IOT&AI INNOVAION CHALLENGE에서 혁신적인 아이디어와 팀워크로 우수한 성과를 거두며 부산광역시장상을 수상했습니다.')">
+                <button type="button" class="award-card" aria-controls="award-modal"
+                        onclick="openModal(this.querySelector('.award-title').textContent, this.querySelector('img').src, 'C&amp;H는 드론 관측 데이터와 AI로 산불 확산 경로를 예측하고 현장 지휘관의 대응 판단을 돕는 시스템을 개발했습니다. 이 프로젝트로 전국에서 참가한 120팀 중 1위에 올라 최우수상을 받았습니다.', 'https://www.news1.kr/local/daejeon-chungnam/6292550', '뉴스1')">
+                    <div class="award-icon">
+                        <i class="fas fa-medal"></i>
+                    </div>
+                    <span class="award-title">전국 ICT융합 공모전 최우수상</span>
+                    <img class="award-photo" src="assets/images/prize/전국ict융합공모전최우수상_1등.png" alt="전국 ICT융합 공모전 수상 사진" width="1280" height="853" loading="lazy">
+                    <span class="award-description"><strong>120팀 중 1위 <충청북도지사상></strong> · 드론과 AI를 활용한 산불 확산 예측 시스템을 개발해 우수한 성과를 거둠.</span>
+                </button>
+
+                <!-- Award 2 -->
+                <div class="award-card" onclick="openModal('co-show 최우수상', './assets/images/prize/co_show.jpg', '전국 대학교가 참가하는 부산 Bexco에서 열린 CO-SHOW 대회 중 IOT&AI INNOVAION CHALLENGE에서 혁신적인 아이디어와 팀워크로 우수한 성과를 거두며 부산광역시장상을 수상했습니다.', 'https://www.ccnnews.co.kr/news/articleView.html?idxno=393628', '충청뉴스')">
                     <div class="award-icon">
                         <i class="fas fa-trophy"></i>
                     </div>
                     <h3 class="award-title">co-show 최우수상</h3>
-                    <p class="award-description">전국 대학교가 참가하는 CO-SHOW에서 혁신적 아이디어와 팀워크로 우수한 성과를 거둠.</p>
-                </div>
-
-                <!-- Award 2 -->
-                <div class="award-card" onclick="openModal('기술창업 아이디어상', '', '핵심 기술 설계 및 프로토타입 개발로 기술창업 부문에서 아이디어상을 수상했습니다.')">
-                    <div class="award-icon">
-                        <i class="fas fa-lightbulb"></i>
-                    </div>
-                    <h3 class="award-title">등록 예정</h3>
-                    <p class="award-description">등록 예정</p>
+                    <img class="award-photo" src="assets/images/prize/co_show.jpg" alt="CO-SHOW 최우수상 수상 사진" width="900" height="384" loading="lazy">
+                    <p class="award-description"><strong><부산광역시장상></strong> · 전국 대학교가 참가하는 CO-SHOW에서 혁신적 아이디어와 팀워크로 우수한 성과를 거둠.</p>
                 </div>
 
                 <!-- Award 3 -->
@@ -577,15 +607,14 @@
                         <li>메이커 창업캠프 최우수상</li>
                         <li>BOOT-UP 캠프 수료</li>
                     </ul>
-                </div>
-
-                <div class="year-award-card">
-                    <div class="year-badge"><i class="fas fa-seedling"></i> 2024</div>
+                    <br><br>
+                <div class="year-badge"><i class="fas fa-seedling"></i> 2024</div>
                     <h3 class="year-title">실전 경험 확장</h3>
                     <ul class="year-list">
                         <li>아두이노 창업캠프 수료</li>
                         <li>초중고대 창업경진대회 우수상</li>
                     </ul>
+
                 </div>
 
                 <div class="year-award-card">
@@ -608,6 +637,13 @@
 
                     </ul>
                 </div>
+
+                <div class="year-award-card">
+                    <div class="year-badge"><i class="fas fa-trophy"></i> 2026</div>
+                    <h3 class="year-title">등록 예정</h3>
+                    <ul class="year-list">
+                        <li>등록 예정</li>
+                </div>
             </div>
         </div>
     </section>
@@ -623,6 +659,7 @@
             </div>
             <img id="modal-image" class="modal-image" src="" alt="상세이미지" style="display:none;" />
             <p id="modal-desc" class="modal-desc"></p>
+            <a id="modal-news-link" class="modal-news-link" target="_blank" rel="noopener noreferrer" hidden></a>
         </div>
     </div>
 
@@ -643,10 +680,18 @@
     </footer>
 
     <script>
-        function openModal(title, image, desc) {
+        function openModal(title, image, desc, newsUrl, publisher) {
             const modal = document.getElementById('award-modal');
             document.getElementById('modal-title').textContent = title;
             document.getElementById('modal-desc').textContent = desc;
+            const newsLink = document.getElementById('modal-news-link');
+            newsLink.hidden = !newsUrl;
+            if (newsUrl) {
+                newsLink.href = newsUrl;
+                newsLink.textContent = `${publisher} 기사 보기 ↗`;
+            } else {
+                newsLink.removeAttribute('href');
+            }
             
             const imgElement = document.getElementById('modal-image');
             if (image) {
@@ -656,6 +701,7 @@
                 imgElement.style.display = 'none';
             }
             
+            modal.classList.remove('hidden');
             modal.classList.add('active');
             document.body.style.overflow = 'hidden';
         }

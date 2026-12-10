@@ -682,7 +682,7 @@
         
         .portfolio-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
             gap: 2rem;
             margin-top: 4rem;
         }
@@ -718,6 +718,57 @@
         
         .portfolio-item:hover::before {
             left: 100%;
+        }
+
+        .project-trigger {
+            cursor: pointer;
+            text-align: left;
+            font: inherit;
+            color: inherit;
+            background: none;
+            border: 0;
+            padding: 0;
+        }
+
+        .project-trigger::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+        }
+
+        .portfolio-item:focus-within {
+            outline: 2px solid #60a5fa;
+            outline-offset: 3px;
+        }
+
+        .project-dialog {
+            box-sizing: border-box;
+            margin: auto;
+            width: min(600px, calc(100% - 2rem));
+            padding: clamp(1.5rem, 5vw, 2.5rem);
+            word-break: keep-all;
+        }
+
+        .project-dialog::backdrop {
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(5px);
+        }
+
+        .project-dialog .member-modal-close {
+            flex-shrink: 0;
+            margin-left: 1rem;
+        }
+
+        .project-dialog .btn-primary {
+            margin-top: 1.5rem;
+        }
+
+        .project-preview {
+            display: block;
+            width: 100%;
+            height: auto;
+            margin-bottom: 1.5rem;
+            border-radius: 12px;
         }
         
         .portfolio-icon {
@@ -855,7 +906,7 @@
             </div>
             <div class="hero-stats">
                 <div class="hero-stat">
-                    <div class="hero-stat-value">10+</div>
+                    <div class="hero-stat-value">20+</div>
                     <div class="hero-stat-label">수상 실적</div>
                 </div>
                 <!-- <div class="hero-stat">
@@ -863,7 +914,7 @@
                     <div class="hero-stat-label">핵심 팀원</div>
                 </div> -->
                 <div class="hero-stat">
-                    <div class="hero-stat-value">3+</div>
+                    <div class="hero-stat-value">4+</div>
                     <div class="hero-stat-label">진행 프로젝트</div>
                 </div>
             </div>
@@ -902,7 +953,7 @@
             </div>
 
             <!-- Team Member 3 -->
-            <div class="team-member fade-in-up" onclick="openMemberModal('임성재', 'CTO', './assets/images/lim.png', 'CNCL 연구실 랩장으로서 활동하고 있습니다.', '- 산불 탐지 AI드론 자동화 시스템 개발\n- 연구실에서 폐질환 시계열 예측 모델 성능 향상 담당 중', 'https://instagram.com/lsj_step')">
+            <div class="team-member fade-in-up" onclick="openMemberModal('임성재', 'CTO', './assets/images/lim.png', 'CNCL 연구실 랩장으로서 활동하고 있습니다.', '- Scientific Reports 국제 저널에 1저자로 논문 게재: Adaptive selection of MICE algorithm parameters for pulmonary function value prediction models\n- 산불 탐지 AI드론 자동화 시스템 개발\n- COPD 폐질환 시계열 예측 모델 개발\n- Tidal breth COPD 분류 CNN 모델 개발', 'https://instagram.com/lsj_step')">
                 <div class="team-image">
                     <img src="./assets/images/lim.png" alt="임성재">
                 </div>
@@ -949,6 +1000,20 @@
             
             <div class="portfolio-grid">
                 <!-- Portfolio Item 1 -->
+                <article class="portfolio-item">
+                    <h3 class="portfolio-title">
+                        <button type="button" id="wildfire-trigger" class="project-trigger" aria-haspopup="dialog" aria-controls="wildfire-dialog">산불확산예측 및 현장 지휘관 의사결정 지원 시스템</button>
+                    </h3>
+                    <img class="project-preview" src="assets/images/project/산불확산예측.png"
+                         alt="산불확산예측 및 현장 지휘관 의사결정 지원 시스템 화면"
+                         width="2241" height="1165" loading="lazy">
+                    <p class="portfolio-description">드론으로 관측한 데이터와 사전에 학습한 AI 모델로 산불 확산 경로 예측한 뒤 지도에 시각화해주며, 현장 상황을 요약해주어 현장 지휘관의 초기 대응 판단을 돕는 시스템 개발.</p>
+                    <span class="tag" aria-hidden="true">자세히 보기 ↗</span>
+                </article>
+
+
+
+                <!-- Portfolio Item 2 -->
                 <div class="portfolio-item">
                     <div class="portfolio-icon" style="color: #60a5fa;">
                         <i>🔥🚬🛰</i>
@@ -965,7 +1030,7 @@
                     </div>
                 </div>
 
-                <!-- Portfolio Item 2 -->
+                <!-- Portfolio Item 3 -->
                 <div class="portfolio-item">
                     <div class="portfolio-icon" style="color: #8b5cf6;">
                         <i>🪖🔊🚨</i>
@@ -981,7 +1046,7 @@
                     </div>
                 </div>
 
-                <!-- Portfolio Item 3 -->
+                <!-- Portfolio Item 4 -->
                 <div class="portfolio-item">
                     <div class="portfolio-icon" style="color: #06b6d4;">
                         <i>🅿️🚗🤝</i>
@@ -1019,6 +1084,30 @@
         </div>
     </footer>
 
+    <!-- Wildfire Project Modal -->
+    <dialog id="wildfire-dialog" class="member-modal-window project-dialog" aria-labelledby="wildfire-title">
+        <div class="member-modal-header">
+            <h2 id="wildfire-title" class="portfolio-title">산불확산예측 및 현장 지휘관 의사결정 지원 시스템</h2>
+            <form method="dialog">
+                <button type="submit" class="member-modal-close" aria-label="상세 보기 닫기">✕</button>
+            </form>
+        </div>
+        <img class="project-preview" src="assets/images/project/산불확산예측.png"
+             alt="산불확산예측 및 현장 지휘관 의사결정 지원 시스템 화면"
+             width="2241" height="1165" loading="lazy">
+        <div class="member-modal-content">
+            <section class="modal-info-section">
+                <h3 class="modal-info-title">산불 확산 경로 예측</h3>
+                <p class="modal-info-text">드론으로 관측한 데이터를 이용해 갑작스런 돌풍과 국지풍을 반영해 사전에 학습한 LSTM 모델로 산불 확산 경로 예측한 뒤 지도에 시각화합니다.</p>
+            </section>
+            <section class="modal-info-section">
+                <h3 class="modal-info-title">현장 지휘관의 판단 지원</h3>
+                <p class="modal-info-text">현장 상황과 근처 가용 가능한 소방자원, 그리고 행정안전부 지침에 따른 대피 단계를 적용한 마을 정보 등을 요약해주어 현장 지휘관의 초기 대응 판단을 돕습니다.</p>
+            </section>
+        </div>
+        <a class="btn-primary" href="assets/ppt/산불확산예측.pdf" target="_blank" rel="noopener" aria-label="PPT 보기 (PDF, 새 탭)">PPT 보기</a>
+    </dialog>
+
     <!-- Member Modal -->
     <div id="member-modal" class="member-modal-overlay">
         <div class="member-modal-window">
@@ -1047,6 +1136,17 @@
     </div>
 
     <script>
+        const wildfireDialog = document.getElementById('wildfire-dialog');
+        document.getElementById('wildfire-trigger').addEventListener('click', () => wildfireDialog.showModal());
+        wildfireDialog.addEventListener('click', event => {
+            if (event.target !== wildfireDialog) return;
+            const bounds = wildfireDialog.getBoundingClientRect();
+            if (event.clientX < bounds.left || event.clientX > bounds.right ||
+                event.clientY < bounds.top || event.clientY > bounds.bottom) {
+                wildfireDialog.close();
+            }
+        });
+
         const memberProfiles = {
             '윤지훈': {
                 sections: [
