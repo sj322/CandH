@@ -409,6 +409,14 @@
             object-fit: cover;
             border-radius: 50%;
         }
+
+        .photo-placeholder {
+            font-size: 1.25rem;
+        }
+
+        .instagram-placeholder {
+            color: #60a5fa;
+        }
         
         .team-member:hover .team-image {
             transform: scale(1.1);
@@ -911,7 +919,7 @@
                     <div class="hero-stat-label">수상 실적</div>
                 </div>
                 <!-- <div class="hero-stat">
-                    <div class="hero-stat-value">5</div>
+                    <div class="hero-stat-value">9</div>
                     <div class="hero-stat-label">핵심 팀원</div>
                 </div> -->
                 <div class="hero-stat">
@@ -928,7 +936,7 @@
         
         <div class="team-grid">
             <!-- Team Member 1 -->
-            <div class="team-member fade-in-up" onclick="openMemberModal('윤지훈', 'CEO', './assets/images/yoon.png', '', '', 'https://instagram.com/jihun_growth_')">
+            <div class="team-member fade-in-up" onclick="openMemberModal(this)">
                 <div class="team-image">
                     <img src="./assets/images/yoon.png" alt="윤지훈">
                 </div>
@@ -941,7 +949,7 @@
             </div>
 
             <!-- Team Member 2 -->
-            <div class="team-member fade-in-up" onclick="openMemberModal('장재훈', 'CIO', './assets/images/jang.png', 'CNCL 연구실 학부연구생으로 활동 중입니다.', '- 산불 탐지 AI드론 자동화 시스템 개발', 'https://instagram.com/jaehoon_31120')">
+            <div class="team-member fade-in-up" onclick="openMemberModal(this, 'CNCL 연구실 학부연구생으로 활동 중입니다.', '- 산불 탐지 AI드론 자동화 시스템 개발')">
                 <div class="team-image">
                     <img src="./assets/images/jang.png" alt="장재훈">
                 </div>
@@ -954,7 +962,7 @@
             </div>
 
             <!-- Team Member 3 -->
-            <div class="team-member fade-in-up" onclick="openMemberModal('임성재', 'CTO', './assets/images/lim.png', 'CNCL 연구실 랩장으로서 활동하고 있습니다.', '- Scientific Reports 국제 저널에 1저자로 논문 게재: Adaptive selection of MICE algorithm parameters for pulmonary function value prediction models\n- 산불 탐지 AI드론 자동화 시스템 개발\n- COPD 폐질환 시계열 예측 모델 개발\n- Tidal breth COPD 분류 CNN 모델 개발', 'https://instagram.com/lsj_step')">
+            <div class="team-member fade-in-up" onclick="openMemberModal(this, 'CNCL 연구실 랩장으로서 활동하고 있습니다.', '- Scientific Reports 국제 저널에 1저자로 논문 게재: Adaptive selection of MICE algorithm parameters for pulmonary function value prediction models\n- 산불 탐지 AI드론 자동화 시스템 개발\n- COPD 폐질환 시계열 예측 모델 개발\n- Tidal breth COPD 분류 CNN 모델 개발')">
                 <div class="team-image">
                     <img src="./assets/images/lim.png" alt="임성재">
                 </div>
@@ -967,7 +975,7 @@
             </div>
 
             <!-- Team Member 4 -->
-            <div class="team-member fade-in-up" onclick="openMemberModal('장우리', 'COO', './assets/images/woori.png', '운영 총괄, 프로세스 구축, 파일럿 서비스 운영을 담당하고 있습니다.', '서비스 운영 및 고객지원, 현장 설치, 운영 프로세스 설계, 파일럿 운영 안정화 및 스케일업 역량 보유.', 'https://instagram.com/naneowoori')">
+            <div class="team-member fade-in-up" onclick="openMemberModal(this, '운영 총괄, 프로세스 구축, 파일럿 서비스 운영을 담당하고 있습니다.', '서비스 운영 및 고객지원, 현장 설치, 운영 프로세스 설계, 파일럿 운영 안정화 및 스케일업 역량 보유.')">
                 <div class="team-image">
                     <img src="./assets/images/woori.png" alt="장우리">
                 </div>
@@ -980,7 +988,7 @@
             </div>
 
             <!-- Team Member 5 -->
-            <div class="team-member fade-in-up" onclick="openMemberModal('권현지', 'CMO', './assets/images/kwon.png', '마케팅 전략, 브랜딩을 담당하고 있습니다.', '지역 마케팅, 브랜드 커뮤니케이션 경험, 로컬 상권, 지자체와 협업 프로젝트 경험.', 'https://instagram.com/hxnzixx')">
+            <div class="team-member fade-in-up" onclick="openMemberModal(this, '마케팅 전략, 브랜딩을 담당하고 있습니다.', '지역 마케팅, 브랜드 커뮤니케이션 경험, 로컬 상권, 지자체와 협업 프로젝트 경험.')">
                 <div class="team-image">
                     <img src="./assets/images/kwon.png" alt="권현지">
                 </div>
@@ -989,6 +997,46 @@
                 <p class="team-description">마케팅 전략, 브랜딩</p>
                 <div class="social-links">
                     <a href="https://instagram.com/hxnzixx" target="_blank" rel="noopener noreferrer" title="Instagram"><i class="fab fa-instagram"></i></a>
+                </div>
+            </div>
+
+            <!-- Team Member 6 -->
+            <div class="team-member fade-in-up" onclick="openMemberModal(this)">
+                <div class="team-image"><span class="photo-placeholder"></span></div>
+                <h3 class="team-name">김민서</h3>
+                <p class="team-position">컴퓨터공학과</p>
+                <div class="social-links">
+                    <span class="instagram-placeholder"><i class="fab fa-instagram" aria-hidden="true"></i> Instagram: Temp</span>
+                </div>
+            </div>
+
+            <!-- Team Member 7 -->
+            <div class="team-member fade-in-up" onclick="openMemberModal(this)">
+                <div class="team-image"><span class="photo-placeholder"></span></div>
+                <h3 class="team-name">이은경</h3>
+                <p class="team-position">경영학과</p>
+                <div class="social-links">
+                    <span class="instagram-placeholder"><i class="fab fa-instagram" aria-hidden="true"></i> Instagram: Temp</span>
+                </div>
+            </div>
+
+            <!-- Team Member 8 -->
+            <div class="team-member fade-in-up" onclick="openMemberModal(this)">
+                <div class="team-image"><span class="photo-placeholder"></span></div>
+                <h3 class="team-name">전승훈</h3>
+                <p class="team-position">한의예과</p>
+                <div class="social-links">
+                    <span class="instagram-placeholder"><i class="fab fa-instagram" aria-hidden="true"></i> Instagram: Temp</span>
+                </div>
+            </div>
+
+            <!-- Team Member 9 -->
+            <div class="team-member fade-in-up" onclick="openMemberModal(this)">
+                <div class="team-image"><span class="photo-placeholder"></span></div>
+                <h3 class="team-name">안유경</h3>
+                <p class="team-position">군사학과</p>
+                <div class="social-links">
+                    <span class="instagram-placeholder"><i class="fab fa-instagram" aria-hidden="true"></i> Instagram: Temp</span>
                 </div>
             </div>
         </div>
@@ -1118,10 +1166,7 @@
                 </button>
             </div>
             <div class="member-modal-title">
-                <div class="member-modal-image">
-                    <img id="modal-member-image" src="" alt="팀원" style="display:none;">
-                    <i id="modal-member-icon" class="fas fa-user"></i>
-                </div>
+                <div class="member-modal-image"></div>
                 <h2 class="member-modal-name" id="modal-member-name">이름</h2>
                 <p class="member-modal-position" id="modal-member-position">직책</p>
             </div>
@@ -1130,9 +1175,7 @@
                 <!-- 동적으로 채워짐 -->
             </div>
             
-            <div class="modal-social-links">
-                <a id="modal-instagram-link" href="https://instagram.com/lsj_step" target="_blank" rel="noopener noreferrer" title="Instagram"><i class="fab fa-instagram"></i></a>
-            </div>
+            <div class="modal-social-links"></div>
         </div>
     </div>
 
@@ -1222,6 +1265,7 @@
                     return `<div class="modal-info-section"><div class="modal-info-title">${section.title}</div>${body}</div>`;
                 }).join('');
             }
+            if (!intro && !career) return '';
             return `
                 <div class="modal-info-section">
                     <div class="modal-info-title">소개</div>
@@ -1233,24 +1277,14 @@
                 </div>`;
         }
 
-        function openMemberModal(name, position, image, intro, career, instagramUrl) {
+        function openMemberModal(card, intro = '', career = '') {
             const modal = document.getElementById('member-modal');
+            const name = card.querySelector('.team-name').textContent;
             document.getElementById('modal-member-name').textContent = name;
-            document.getElementById('modal-member-position').textContent = position;
-            document.getElementById('modal-instagram-link').href = instagramUrl;
+            document.getElementById('modal-member-position').textContent = card.querySelector('.team-position').textContent;
+            modal.querySelector('.member-modal-image').replaceChildren(card.querySelector('.team-image > *').cloneNode(true));
+            modal.querySelector('.modal-social-links').replaceChildren(card.querySelector('.social-links > *').cloneNode(true));
             document.getElementById('modal-member-content').innerHTML = buildModalContent(name, intro, career);
-            
-            const imgElement = document.getElementById('modal-member-image');
-            const iconElement = document.getElementById('modal-member-icon');
-            
-            if (image) {
-                imgElement.src = image;
-                imgElement.style.display = 'block';
-                iconElement.style.display = 'none';
-            } else {
-                imgElement.style.display = 'none';
-                iconElement.style.display = 'block';
-            }
             
             modal.classList.add('active');
             modal.scrollTop = 0;
